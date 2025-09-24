@@ -2,8 +2,10 @@ package com.student.student.service;
 
 import com.student.student.model.UserModel;
 import com.student.student.repository.UserRepository;
+
+import jakarta.annotation.PostConstruct;
+
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import java.util.Optional;
@@ -33,6 +35,7 @@ public class UserService {
         return user;
     }
     
+    @PostConstruct
     public void initializeDefaultUsers() {
         
         if (userRepository.findByUsername("admin").isEmpty()) {
